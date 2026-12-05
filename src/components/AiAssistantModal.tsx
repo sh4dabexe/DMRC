@@ -51,21 +51,21 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl border border-[#E4E5E7] shadow-xl max-w-lg w-full p-6 space-y-4 animate-in fade-in zoom-in-95 duration-200">
-        <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
+      <div className="bg-white dark:bg-zinc-900 dark:bg-[#111114] rounded-3xl border border-[#E4E5E7] dark:border-zinc-800 shadow-xl max-w-lg w-full p-6 space-y-4 animate-in fade-in zoom-in-95 duration-200">
+        <div className="flex items-center justify-between border-b border-neutral-100 dark:border-zinc-800 pb-3">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-purple-600 to-indigo-600 text-white flex items-center justify-center shadow-sm">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-bold text-base text-neutral-900">AI Journey Assistant</h3>
-              <p className="text-xs text-neutral-500">Natural-language & Hinglish route interpretation</p>
+              <h3 className="font-bold text-base text-neutral-900 dark:text-zinc-50">AI Journey Assistant</h3>
+              <p className="text-xs text-neutral-500 dark:text-zinc-400">Natural-language & Hinglish route interpretation</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-lg hover:bg-neutral-100 text-neutral-400 hover:text-black transition-colors"
+            className="p-1 rounded-lg hover:bg-neutral-100 dark:hover:bg-zinc-800 dark:bg-zinc-800 text-neutral-400 hover:text-black transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -79,7 +79,7 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               placeholder="e.g. Welcome se Dwarka jana hai, change kam..."
-              className="w-full p-3 text-xs font-medium bg-neutral-50 border border-neutral-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-black resize-none"
+              className="w-full p-3 text-xs font-medium bg-neutral-50 dark:bg-zinc-900/70 border border-neutral-200 dark:border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-black resize-none"
             />
           </div>
 
@@ -113,7 +113,7 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({
                 key={idx}
                 type="button"
                 onClick={() => setPrompt(sp)}
-                className="text-left text-xs bg-neutral-50 hover:bg-neutral-100 text-neutral-700 p-2 rounded-lg transition-all"
+                className="text-left text-xs bg-neutral-50 dark:bg-zinc-900/70 hover:bg-neutral-100 dark:hover:bg-zinc-800 dark:bg-zinc-800 text-neutral-700 dark:text-zinc-300 p-2 rounded-lg transition-all"
               >
                 "{sp}"
               </button>
@@ -153,8 +153,8 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({
                 </button>
               </div>
             ) : (
-              <div className="p-3 bg-neutral-50 border border-neutral-200 rounded-2xl text-xs text-neutral-700 flex items-start gap-2">
-                <AlertCircle className="w-4 h-4 text-neutral-500 shrink-0 mt-0.5" />
+              <div className="p-3 bg-neutral-50 dark:bg-zinc-900/70 border border-neutral-200 dark:border-zinc-800 rounded-2xl text-xs text-neutral-700 dark:text-zinc-300 flex items-start gap-2">
+                <AlertCircle className="w-4 h-4 text-neutral-500 dark:text-zinc-400 shrink-0 mt-0.5" />
                 <p>{response.message || response.error}</p>
               </div>
             )}

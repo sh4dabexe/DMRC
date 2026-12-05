@@ -1673,6 +1673,78 @@
   },
   {
     "from": "maujpur-babarpur",
+    "to": "yamuna-vihar",
+    "line": "pink",
+    "distance_km": 2,
+    "travel_time_min": 2,
+    "bidirectional": true
+  },
+  {
+    "from": "yamuna-vihar",
+    "to": "bhajanpura",
+    "line": "pink",
+    "distance_km": 1.8,
+    "travel_time_min": 2,
+    "bidirectional": true
+  },
+  {
+    "from": "bhajanpura",
+    "to": "khajuri-khas",
+    "line": "pink",
+    "distance_km": 1.8,
+    "travel_time_min": 2,
+    "bidirectional": true
+  },
+  {
+    "from": "khajuri-khas",
+    "to": "nanaksar-sonia-vihar",
+    "line": "pink",
+    "distance_km": 2,
+    "travel_time_min": 2,
+    "bidirectional": true
+  },
+  {
+    "from": "nanaksar-sonia-vihar",
+    "to": "soorghat",
+    "line": "pink",
+    "distance_km": 1.8,
+    "travel_time_min": 2,
+    "bidirectional": true
+  },
+  {
+    "from": "soorghat",
+    "to": "jagatpur-wazirabad",
+    "line": "pink",
+    "distance_km": 1.7,
+    "travel_time_min": 2,
+    "bidirectional": true
+  },
+  {
+    "from": "jagatpur-wazirabad",
+    "to": "jharoda-majra",
+    "line": "pink",
+    "distance_km": 1.7,
+    "travel_time_min": 2,
+    "bidirectional": true
+  },
+  {
+    "from": "jharoda-majra",
+    "to": "burari",
+    "line": "pink",
+    "distance_km": 1.7,
+    "travel_time_min": 2,
+    "bidirectional": true
+  },
+  {
+    "from": "burari",
+    "to": "majlis-park",
+    "line": "pink",
+    "distance_km": 2.1,
+    "travel_time_min": 2,
+    "bidirectional": true
+  },
+  {
+    "from": "maujpur-babarpur",
     "to": "gokulpuri",
     "line": "pink",
     "distance_km": 1.8,
@@ -1692,6 +1764,14 @@
     "to": "shiv-vihar",
     "line": "pink",
     "distance_km": 2,
+    "travel_time_min": 2,
+    "bidirectional": true
+  },
+  {
+    "from": "krishna-park-extension",
+    "to": "janakpuri-west",
+    "line": "magenta",
+    "distance_km": 1.6,
     "travel_time_min": 2,
     "bidirectional": true
   },
@@ -1884,6 +1964,54 @@
     "to": "botanical-garden",
     "line": "magenta",
     "distance_km": 1.1,
+    "travel_time_min": 2,
+    "bidirectional": true
+  },
+  {
+    "from": "majlis-park",
+    "to": "bhalswa",
+    "line": "magenta",
+    "distance_km": 1.4,
+    "travel_time_min": 2,
+    "bidirectional": true
+  },
+  {
+    "from": "bhalswa",
+    "to": "haiderpur-badli-mor",
+    "line": "magenta",
+    "distance_km": 1.9,
+    "travel_time_min": 2,
+    "bidirectional": true
+  },
+  {
+    "from": "haiderpur-badli-mor",
+    "to": "pitampura-north",
+    "line": "magenta",
+    "distance_km": 2.1,
+    "travel_time_min": 2,
+    "bidirectional": true
+  },
+  {
+    "from": "pitampura-north",
+    "to": "prashant-vihar",
+    "line": "magenta",
+    "distance_km": 2,
+    "travel_time_min": 2,
+    "bidirectional": true
+  },
+  {
+    "from": "prashant-vihar",
+    "to": "madhuban-chowk",
+    "line": "magenta",
+    "distance_km": 2,
+    "travel_time_min": 2,
+    "bidirectional": true
+  },
+  {
+    "from": "madhuban-chowk",
+    "to": "deepali-chowk",
+    "line": "magenta",
+    "distance_km": 2,
     "travel_time_min": 2,
     "bidirectional": true
   },
@@ -2213,6 +2341,22 @@
     "line": "interchange-walk",
     "distance_km": 0.4,
     "travel_time_min": 5,
+    "bidirectional": true
+  },
+  {
+    "from": "durgabai-deshmukh-south-campus",
+    "to": "dhaula-kuan",
+    "line": "interchange-walk",
+    "distance_km": 1.2,
+    "travel_time_min": 6,
+    "bidirectional": true
+  },
+  {
+    "from": "pitampura",
+    "to": "madhuban-chowk",
+    "line": "interchange-walk",
+    "distance_km": 0.2,
+    "travel_time_min": 3,
     "bidirectional": true
   }
 ]

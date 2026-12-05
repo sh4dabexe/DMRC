@@ -24,31 +24,31 @@ export const FareCalculatorModal: React.FC<FareCalculatorModalProps> = ({ isOpen
 
   return (
     <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl border border-[#E4E5E7] shadow-xl max-w-xl w-full p-6 space-y-5 animate-in fade-in zoom-in-95 duration-200">
-        <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
+      <div className="bg-white dark:bg-zinc-900 dark:bg-[#111114] rounded-3xl border border-[#E4E5E7] dark:border-zinc-800 shadow-xl max-w-xl w-full p-6 space-y-5 animate-in fade-in zoom-in-95 duration-200">
+        <div className="flex items-center justify-between border-b border-neutral-100 dark:border-zinc-800 pb-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-neutral-900 text-white flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-neutral-900 dark:bg-zinc-100 text-white dark:text-zinc-950 flex items-center justify-center">
               <CreditCard className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-bold text-base text-neutral-900">DMRC Official Fare Engine</h3>
-              <p className="text-xs text-neutral-500">Distance-based slabs and Smart Card policies</p>
+              <h3 className="font-bold text-base text-neutral-900 dark:text-zinc-50">DMRC Official Fare Engine</h3>
+              <p className="text-xs text-neutral-500 dark:text-zinc-400">Distance-based slabs and Smart Card policies</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-lg hover:bg-neutral-100 text-neutral-400 hover:text-black transition-colors"
+            className="p-1 rounded-lg hover:bg-neutral-100 dark:hover:bg-zinc-800 dark:bg-zinc-800 text-neutral-400 hover:text-black transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Distance Slider Input */}
-        <div className="space-y-2 bg-neutral-50 p-4 rounded-2xl border border-neutral-200">
+        <div className="space-y-2 bg-neutral-50 dark:bg-zinc-900/70 p-4 rounded-2xl border border-neutral-200 dark:border-zinc-800">
           <div className="flex justify-between items-center text-xs">
-            <span className="font-semibold text-neutral-600">Journey Distance</span>
-            <span className="font-bold text-base text-neutral-900">{distanceKm} km</span>
+            <span className="font-semibold text-neutral-600 dark:text-zinc-400">Journey Distance</span>
+            <span className="font-bold text-base text-neutral-900 dark:text-zinc-50">{distanceKm} km</span>
           </div>
           <input
             type="range"
@@ -74,7 +74,7 @@ export const FareCalculatorModal: React.FC<FareCalculatorModalProps> = ({ isOpen
             type="button"
             onClick={() => setIsSunday(!isSunday)}
             className={`p-3 rounded-xl border text-xs font-semibold flex items-center justify-between transition-all ${
-              isSunday ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-neutral-50 border-neutral-200 text-neutral-700'
+              isSunday ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-neutral-50 dark:bg-zinc-900/70 border-neutral-200 dark:border-zinc-800 text-neutral-700 dark:text-zinc-300'
             }`}
           >
             <div className="flex items-center gap-2">
@@ -84,21 +84,21 @@ export const FareCalculatorModal: React.FC<FareCalculatorModalProps> = ({ isOpen
             {isSunday && <Check className="w-3.5 h-3.5" />}
           </button>
 
-          <div className="flex items-center gap-2 p-3 bg-neutral-50 border border-neutral-200 rounded-xl text-xs font-semibold text-neutral-700">
-            <Clock className="w-4 h-4 text-neutral-500" />
-            <span className="text-neutral-500">Time:</span>
+          <div className="flex items-center gap-2 p-3 bg-neutral-50 dark:bg-zinc-900/70 border border-neutral-200 dark:border-zinc-800 rounded-xl text-xs font-semibold text-neutral-700 dark:text-zinc-300">
+            <Clock className="w-4 h-4 text-neutral-500 dark:text-zinc-400" />
+            <span className="text-neutral-500 dark:text-zinc-400">Time:</span>
             <input
               type="time"
               value={departureTime}
               onChange={(e) => setDepartureTime(e.target.value)}
-              className="bg-transparent text-xs font-semibold text-neutral-900 focus:outline-none w-full"
+              className="bg-transparent text-xs font-semibold text-neutral-900 dark:text-zinc-50 focus:outline-none w-full"
             />
           </div>
         </div>
 
         {/* Calculated Results Box */}
         <div className="grid grid-cols-2 gap-3">
-          <div className="p-4 rounded-2xl bg-neutral-900 text-white space-y-1">
+          <div className="p-4 rounded-2xl bg-neutral-900 dark:bg-zinc-100 text-white dark:text-zinc-950 space-y-1">
             <span className="text-[10px] uppercase font-bold text-neutral-400">Token / QR Fare</span>
             <div className="text-2xl font-black">₹{fareResult.tokenFare}</div>
             <p className="text-[11px] text-neutral-400">Slab: {fareResult.slabApplied}</p>
@@ -128,50 +128,50 @@ export const FareCalculatorModal: React.FC<FareCalculatorModalProps> = ({ isOpen
               Minimum Distance Rule
             </span>
           </div>
-          <div className="border border-neutral-200 rounded-xl overflow-hidden">
+          <div className="border border-neutral-200 dark:border-zinc-800 rounded-xl overflow-hidden">
             <table className="w-full text-xs text-left">
-              <thead className="bg-neutral-100 text-neutral-700 font-semibold text-[11px]">
+              <thead className="bg-neutral-100 dark:bg-zinc-800 text-neutral-700 dark:text-zinc-300 font-semibold text-[11px]">
                 <tr>
                   <th className="py-2 px-3">Distance Slab</th>
                   <th className="py-2 px-3">Monday to Saturday Fare</th>
                   <th className="py-2 px-3">Sunday & National Holiday Fare</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-100">
-                <tr className="hover:bg-neutral-50/50">
-                  <td className="py-2 px-3 font-medium text-neutral-800">0 to 2 km</td>
-                  <td className="py-2 px-3 font-bold text-neutral-900">₹11</td>
+              <tbody className="divide-y divide-neutral-100 dark:divide-zinc-800">
+                <tr className="hover:bg-neutral-50 dark:hover:bg-zinc-900/50">
+                  <td className="py-2 px-3 font-medium text-neutral-800 dark:text-zinc-200">0 to 2 km</td>
+                  <td className="py-2 px-3 font-bold text-neutral-900 dark:text-zinc-50">₹11</td>
                   <td className="py-2 px-3 text-emerald-700 font-semibold">₹11</td>
                 </tr>
-                <tr className="hover:bg-neutral-50/50">
-                  <td className="py-2 px-3 font-medium text-neutral-800">2 to 5 km</td>
-                  <td className="py-2 px-3 font-bold text-neutral-900">₹21</td>
+                <tr className="hover:bg-neutral-50 dark:hover:bg-zinc-900/50">
+                  <td className="py-2 px-3 font-medium text-neutral-800 dark:text-zinc-200">2 to 5 km</td>
+                  <td className="py-2 px-3 font-bold text-neutral-900 dark:text-zinc-50">₹21</td>
                   <td className="py-2 px-3 text-emerald-700 font-semibold">₹11</td>
                 </tr>
-                <tr className="hover:bg-neutral-50/50">
-                  <td className="py-2 px-3 font-medium text-neutral-800">5 to 12 km</td>
-                  <td className="py-2 px-3 font-bold text-neutral-900">₹32</td>
+                <tr className="hover:bg-neutral-50 dark:hover:bg-zinc-900/50">
+                  <td className="py-2 px-3 font-medium text-neutral-800 dark:text-zinc-200">5 to 12 km</td>
+                  <td className="py-2 px-3 font-bold text-neutral-900 dark:text-zinc-50">₹32</td>
                   <td className="py-2 px-3 text-emerald-700 font-semibold">₹21</td>
                 </tr>
-                <tr className="hover:bg-neutral-50/50">
-                  <td className="py-2 px-3 font-medium text-neutral-800">12 to 21 km</td>
-                  <td className="py-2 px-3 font-bold text-neutral-900">₹43</td>
+                <tr className="hover:bg-neutral-50 dark:hover:bg-zinc-900/50">
+                  <td className="py-2 px-3 font-medium text-neutral-800 dark:text-zinc-200">12 to 21 km</td>
+                  <td className="py-2 px-3 font-bold text-neutral-900 dark:text-zinc-50">₹43</td>
                   <td className="py-2 px-3 text-emerald-700 font-semibold">₹32</td>
                 </tr>
-                <tr className="hover:bg-neutral-50/50">
-                  <td className="py-2 px-3 font-medium text-neutral-800">21 to 32 km</td>
-                  <td className="py-2 px-3 font-bold text-neutral-900">₹54</td>
+                <tr className="hover:bg-neutral-50 dark:hover:bg-zinc-900/50">
+                  <td className="py-2 px-3 font-medium text-neutral-800 dark:text-zinc-200">21 to 32 km</td>
+                  <td className="py-2 px-3 font-bold text-neutral-900 dark:text-zinc-50">₹54</td>
                   <td className="py-2 px-3 text-emerald-700 font-semibold">₹43</td>
                 </tr>
-                <tr className="hover:bg-neutral-50/50">
-                  <td className="py-2 px-3 font-medium text-neutral-800">Beyond 32 km</td>
-                  <td className="py-2 px-3 font-bold text-neutral-900">₹64</td>
+                <tr className="hover:bg-neutral-50 dark:hover:bg-zinc-900/50">
+                  <td className="py-2 px-3 font-medium text-neutral-800 dark:text-zinc-200">Beyond 32 km</td>
+                  <td className="py-2 px-3 font-bold text-neutral-900 dark:text-zinc-50">₹64</td>
                   <td className="py-2 px-3 text-emerald-700 font-semibold">₹54</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p className="text-[11px] text-neutral-500 italic">
+          <p className="text-[11px] text-neutral-500 dark:text-zinc-400 italic">
             * DMRC Rule: Journey fare is always calculated on the basis of minimum distance between stations.
           </p>
         </div>

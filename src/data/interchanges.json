@@ -41,6 +41,16 @@
     "walk_distance_m": 120
   },
   {
+    "station": "haiderpur-badli-mor",
+    "stationName": "Haiderpur Badli Mor",
+    "lines": [
+      "yellow",
+      "magenta"
+    ],
+    "transfer_time_min": 3,
+    "walk_distance_m": 120
+  },
+  {
     "station": "azadpur",
     "stationName": "Azadpur",
     "lines": [
@@ -255,6 +265,16 @@
     "stationName": "Kalkaji Mandir",
     "lines": [
       "violet",
+      "magenta"
+    ],
+    "transfer_time_min": 3,
+    "walk_distance_m": 120
+  },
+  {
+    "station": "majlis-park",
+    "stationName": "Majlis Park",
+    "lines": [
+      "pink",
       "magenta"
     ],
     "transfer_time_min": 3,

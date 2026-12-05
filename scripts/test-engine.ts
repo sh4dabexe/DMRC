@@ -146,6 +146,35 @@ if (!sameResult || sameResult.routes.length !== 0) {
 }
 console.log("PASS: Same station query safely handled.");
 
+// Test 8: Pink Line Ring Completion (Majlis Park -> Maujpur - Babarpur via Burari)
+console.log("\n--- TEST 8: Pink Line Ring Completion (Majlis Park -> Maujpur - Babarpur) ---");
+const pinkRingResult = metroGraph.findMultiRoutes("majlis-park", "maujpur-babarpur");
+if (!pinkRingResult || pinkRingResult.routes.length === 0) {
+  console.error("FAIL: No route found on Pink Line ring");
+  process.exit(1);
+}
+const pinkFirst = pinkRingResult.routes[0];
+console.log(`Stations: ${pinkFirst.stationCount} | Changes: ${pinkFirst.interchangeCount} | Lines: ${pinkFirst.linesUsed.join(', ')} | Fare: ₹${pinkFirst.fare.tokenFare}`);
+if (pinkFirst.stationCount !== 10 || pinkFirst.interchangeCount !== 0) {
+  console.error(`FAIL: Expected 10 stations & 0 changes via northern ring, got ${pinkFirst.stationCount} stations & ${pinkFirst.interchangeCount} changes`);
+  process.exit(1);
+}
+console.log("PASS: Pink Line northern ring (Majlis Park -> Burari -> Maujpur-Babarpur) verified.");
+
+// Test 9: Magenta Line Extension (Krishna Park Extension -> Hauz Khas)
+console.log("\n--- TEST 9: Magenta Line Extension (Krishna Park Extension -> Hauz Khas) ---");
+const magentaExtResult = metroGraph.findMultiRoutes("krishna-park-extension", "hauz-khas");
+if (!magentaExtResult || magentaExtResult.routes.length === 0) {
+  console.error("FAIL: No route found from Krishna Park Extension to Hauz Khas");
+  process.exit(1);
+}
+console.log(`Stations: ${magentaExtResult.routes[0].stationCount} | Changes: ${magentaExtResult.routes[0].interchangeCount} | Fare: ₹${magentaExtResult.routes[0].fare.tokenFare}`);
+if (magentaExtResult.routes[0].interchangeCount !== 0) {
+  console.error("FAIL: Expected direct Magenta Line journey");
+  process.exit(1);
+}
+console.log("PASS: Magenta Line Krishna Park Extension verified.");
+
 console.log("\n==========================================");
-console.log("ALL 7 ENGINE TESTS PASSED SUCCESSFULLY! ✓");
+console.log("ALL 9 ENGINE TESTS PASSED SUCCESSFULLY! ✓");
 console.log("==========================================");

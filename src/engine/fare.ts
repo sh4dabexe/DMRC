@@ -1,99 +1,159 @@
 import faresData from '../data/fares.json';
 import { FareBreakdown } from './types';
 
+export interface FareSlab {
+  minKm: number;
+  maxKm: number;
+  weekdayFare: number;
+  sundayFare: number;
+}
+
+export interface FareCalculationOptions {
+  isSundayOrHoliday?: boolean;
+  departureTime?: string; // HH:MM
+  isAirportExpress?: boolean;
+  airportDistanceKm?: number;
+  aquaDistanceKm?: number;
+}
+
+function parseTimeToMinutes(timeStr: string): number {
+  const [h, m] = timeStr.split(':').map(Number);
+  return (Number.isFinite(h) ? h : 10) * 60 + (Number.isFinite(m) ? m : 0);
+}
+
+/**
+ * Checks if a given HH:MM time falls within configured weekday off-peak windows.
+ */
+export function isOffPeakTime(departureTime: string, isSundayOrHoliday: boolean): boolean {
+  if (isSundayOrHoliday) return false;
+  const minutes = parseTimeToMinutes(departureTime);
+  return faresData.smartCard.offPeakWindowsWeekday.some((win) => {
+    const startMin = parseTimeToMinutes(win.start);
+    const endMin = parseTimeToMinutes(win.end);
+    return minutes >= startMin && minutes < endMin;
+  });
+}
+
+/**
+ * Looks up a fare from a configured slab table in fares.json.
+ */
+function lookupSlabFare(
+  distanceKm: number,
+  slabs: FareSlab[],
+  isSunday: boolean
+): { fare: number; slabLabel: string } {
+  if (slabs.length === 0) return { fare: 11, slabLabel: '0 to 2 km' };
+
+  for (let i = 0; i < slabs.length; i++) {
+    const slab = slabs[i];
+    const isLast = i === slabs.length - 1;
+    // DMRC slabs: 0–2 (<=2), 2–5 (>2 && <=5), ..., >32
+    const matches =
+      i === 0
+        ? distanceKm <= slab.maxKm
+        : isLast
+        ? distanceKm > slab.minKm
+        : distanceKm > slab.minKm && distanceKm <= slab.maxKm;
+
+    if (matches) {
+      const fare = isSunday ? slab.sundayFare : slab.weekdayFare;
+      const slabLabel = isLast
+        ? `Beyond ${slab.minKm} km`
+        : `${slab.minKm} to ${slab.maxKm} km`;
+      return { fare, slabLabel };
+    }
+  }
+
+  const fallback = slabs[slabs.length - 1];
+  return {
+    fare: isSunday ? fallback.sundayFare : fallback.weekdayFare,
+    slabLabel: `Beyond ${fallback.minKm} km`
+  };
+}
+
+/**
+ * Looks up Airport Express (Orange Line) fare from configured slabs.
+ */
+function lookupAirportSlabFare(distanceKm: number, isSunday: boolean): number {
+  const slabs = faresData.airportExpressSlabs as FareSlab[];
+  for (const slab of slabs) {
+    if (distanceKm >= slab.minKm && distanceKm < slab.maxKm) {
+      return isSunday ? slab.sundayFare : slab.weekdayFare;
+    }
+  }
+  const last = slabs[slabs.length - 1];
+  return isSunday ? last.sundayFare : last.weekdayFare;
+}
+
+/**
+ * Centralized, configurable DMRC Fare Engine.
+ * Reads all slabs, discounts, and off-peak windows from src/data/fares.json.
+ */
 export function calculateFare(
   distanceKm: number,
-  options: {
-    isSundayOrHoliday?: boolean;
-    departureTime?: string; // HH:MM
-    isAirportExpress?: boolean;
-    airportDistanceKm?: number;
-  } = {}
+  options: FareCalculationOptions = {}
 ): FareBreakdown {
-  const isSunday = !!options.isSundayOrHoliday;
-  const time = options.departureTime || "10:00";
-
-  // Check off-peak window:
-  // Weekday off-peak: 05:30-08:00, 12:00-17:00, 21:00-23:59
-  let isOffPeak = false;
-  if (!isSunday) {
-    const [h, m] = time.split(":").map(Number);
-    const minutes = h * 60 + (m || 0);
-    const isMorningOffPeak = minutes >= (5 * 60 + 30) && minutes < (8 * 60);
-    const isMiddayOffPeak = minutes >= (12 * 60) && minutes < (17 * 60);
-    const isNightOffPeak = minutes >= (21 * 60) && minutes <= (24 * 60);
-    isOffPeak = isMorningOffPeak || isMiddayOffPeak || isNightOffPeak;
-  }
-
-  let tokenFare = 0;
-  let slabApplied = "";
+  const isSunday = Boolean(options.isSundayOrHoliday);
+  const time = options.departureTime || '10:00';
+  const isOffPeak = isOffPeakTime(time, isSunday);
 
   const airportKm = options.airportDistanceKm || 0;
-  const regularKm = Math.max(0, distanceKm - airportKm);
+  const aquaKm = options.aquaDistanceKm || 0;
+  const regularKm = Math.max(0, distanceKm - airportKm - aquaKm);
 
-  // If the route has an Airport Express (Orange Line) component
+  let tokenFare = 0;
+  let slabApplied = '';
+  let regularFarePart = 0;
+  let airportFarePart = 0;
+  let aquaFarePart = 0;
+  let fareRuleNote = '';
+
+  const regularSlabs = faresData.slabs as FareSlab[];
+
   if (options.isAirportExpress || airportKm > 0) {
-    let airportToken = 60;
     const targetAirportKm = airportKm > 0 ? airportKm : distanceKm;
-
-    for (const slab of faresData.airportExpressSlabs) {
-      if (targetAirportKm >= slab.minKm && targetAirportKm < slab.maxKm) {
-        airportToken = isSunday ? slab.sundayFare : slab.weekdayFare;
-        break;
-      }
-    }
+    airportFarePart = lookupAirportSlabFare(targetAirportKm, isSunday);
 
     if (regularKm > 0) {
-      // Combined journey: regular network fare + airport express fare
-      let regularToken = 64;
-      if (regularKm <= 2) regularToken = 11;
-      else if (regularKm <= 5) regularToken = isSunday ? 11 : 21;
-      else if (regularKm <= 12) regularToken = isSunday ? 21 : 32;
-      else if (regularKm <= 21) regularToken = isSunday ? 32 : 43;
-      else if (regularKm <= 32) regularToken = isSunday ? 43 : 54;
-      else regularToken = isSunday ? 54 : 64;
-
-      tokenFare = regularToken + airportToken;
-      slabApplied = `Regular ${regularKm.toFixed(1)}km (₹${regularToken}) + Airport ${targetAirportKm.toFixed(1)}km (₹${airportToken})`;
+      const reg = lookupSlabFare(regularKm, regularSlabs, isSunday);
+      regularFarePart = reg.fare;
+      tokenFare = regularFarePart + airportFarePart;
+      slabApplied = `Regular ${regularKm.toFixed(1)} km (₹${regularFarePart}) + Airport ${targetAirportKm.toFixed(1)} km (₹${airportFarePart})`;
+      fareRuleNote = 'Combined DMRC regular network + Airport Express Line fare.';
     } else {
-      // Pure Airport Express journey
-      tokenFare = airportToken;
+      tokenFare = airportFarePart;
       slabApplied = `Airport Express (${targetAirportKm.toFixed(1)} km)`;
+      fareRuleNote = 'Dedicated Airport Express (Orange Line) distance slab.';
     }
   } else {
-    // Pure Regular Metro journey:
-    // Core DMRC Rule: Always calculate price on the basis of minimum distance
-    if (distanceKm <= 2) {
-      tokenFare = 11;
-      slabApplied = "0 to 2 km";
-    } else if (distanceKm <= 5) {
-      tokenFare = isSunday ? 11 : 21;
-      slabApplied = "2 to 5 km";
-    } else if (distanceKm <= 12) {
-      tokenFare = isSunday ? 21 : 32;
-      slabApplied = "5 to 12 km";
-    } else if (distanceKm <= 21) {
-      tokenFare = isSunday ? 32 : 43;
-      slabApplied = "12 to 21 km";
-    } else if (distanceKm <= 32) {
-      tokenFare = isSunday ? 43 : 54;
-      slabApplied = "21 to 32 km";
-    } else {
-      tokenFare = isSunday ? 54 : 64;
-      slabApplied = "Beyond 32 km";
-    }
+    const reg = lookupSlabFare(regularKm > 0 ? regularKm : distanceKm, regularSlabs, isSunday);
+    regularFarePart = reg.fare;
+    tokenFare = regularFarePart;
+    slabApplied = reg.slabLabel;
+    fareRuleNote = isSunday
+      ? 'Sunday / National Holiday discounted DMRC slab based on shortest network distance.'
+      : 'Standard Mon–Sat DMRC slab based on shortest network distance.';
   }
 
-  // Calculate Smart Card Fare:
-  // Normal smart card: 10% discount
-  // Weekday off-peak: additional 10% discount (20% total)
+  // NMRC Aqua Line uses a separate ticketing system
+  if (aquaKm > 0) {
+    const aquaLookup = lookupSlabFare(aquaKm, regularSlabs, isSunday);
+    aquaFarePart = aquaLookup.fare;
+    tokenFare += aquaFarePart;
+    slabApplied += ` + Aqua Line ${aquaKm.toFixed(1)} km (₹${aquaFarePart})`;
+    fareRuleNote = 'Includes separate NMRC Aqua Line ticket (Noida Sector 51–52 interchange).';
+  }
+
+  // Smart Card / NCMC discount calculation:
+  // Base: 10% discount; Weekday Off-Peak: +10% additional (20% total)
   let discountPercent = faresData.smartCard.baseDiscountPercent;
   if (!isSunday && isOffPeak) {
     discountPercent += faresData.smartCard.offPeakAdditionalDiscountPercent;
   }
 
-  // DMRC applies discount and rounds to nearest whole Rupee
+  // DMRC rounds Smart Card fare to nearest whole Rupee
   const smartCardFare = Math.round(tokenFare * (1 - discountPercent / 100));
+  const smartCardSavings = Math.max(0, tokenFare - smartCardFare);
 
   return {
     tokenFare,
@@ -101,7 +161,13 @@ export function calculateFare(
     isSundayOrHoliday: isSunday,
     isOffPeak,
     discountAppliedPercent: discountPercent,
-    currency: "₹",
-    slabApplied
+    currency: '₹',
+    slabApplied,
+    fareDistanceKm: Number(distanceKm.toFixed(1)),
+    regularFarePart: regularFarePart || undefined,
+    airportFarePart: airportFarePart || undefined,
+    aquaFarePart: aquaFarePart || undefined,
+    smartCardSavings,
+    fareRuleNote
   };
 }

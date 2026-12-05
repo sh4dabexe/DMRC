@@ -33,21 +33,21 @@ export const SavedTripsModal: React.FC<SavedTripsModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl border border-[#E4E5E7] shadow-xl max-w-lg w-full p-6 space-y-4 animate-in fade-in zoom-in-95 duration-200">
-        <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
+      <div className="bg-white dark:bg-zinc-900 dark:bg-[#111114] rounded-3xl border border-[#E4E5E7] dark:border-zinc-800 shadow-xl max-w-lg w-full p-6 space-y-4 animate-in fade-in zoom-in-95 duration-200">
+        <div className="flex items-center justify-between border-b border-neutral-100 dark:border-zinc-800 pb-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-neutral-900 text-white flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-neutral-900 dark:bg-zinc-100 text-white dark:text-zinc-950 flex items-center justify-center">
               <Bookmark className="w-4 h-4 fill-current" />
             </div>
             <div>
-              <h3 className="font-bold text-base text-neutral-900">Saved Trips</h3>
-              <p className="text-xs text-neutral-500">Your bookmarked journeys for 1-click recalculation</p>
+              <h3 className="font-bold text-base text-neutral-900 dark:text-zinc-50">Saved Trips</h3>
+              <p className="text-xs text-neutral-500 dark:text-zinc-400">Your bookmarked journeys for 1-click recalculation</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-lg hover:bg-neutral-100 text-neutral-400 hover:text-black transition-colors"
+            className="p-1 rounded-lg hover:bg-neutral-100 dark:hover:bg-zinc-800 dark:bg-zinc-800 text-neutral-400 hover:text-black transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -55,11 +55,11 @@ export const SavedTripsModal: React.FC<SavedTripsModalProps> = ({
 
         {savedTrips.length === 0 ? (
           <div className="py-12 text-center space-y-2">
-            <div className="w-12 h-12 rounded-full bg-neutral-100 mx-auto flex items-center justify-center text-neutral-400">
+            <div className="w-12 h-12 rounded-full bg-neutral-100 dark:bg-zinc-800 mx-auto flex items-center justify-center text-neutral-400">
               <Bookmark className="w-6 h-6" />
             </div>
-            <p className="text-sm font-semibold text-neutral-800">No saved trips yet</p>
-            <p className="text-xs text-neutral-500 max-w-xs mx-auto">
+            <p className="text-sm font-semibold text-neutral-800 dark:text-zinc-200">No saved trips yet</p>
+            <p className="text-xs text-neutral-500 dark:text-zinc-400 max-w-xs mx-auto">
               Click the bookmark icon on any route card in your search results to save it here.
             </p>
           </div>
@@ -68,7 +68,7 @@ export const SavedTripsModal: React.FC<SavedTripsModalProps> = ({
             {savedTrips.map((item) => (
               <div
                 key={item.id}
-                className="p-3.5 bg-neutral-50 hover:bg-neutral-100/70 border border-neutral-200 rounded-2xl flex items-center justify-between transition-all"
+                className="p-3.5 bg-neutral-50 dark:bg-zinc-900/70 hover:bg-neutral-100 dark:hover:bg-zinc-800/70 border border-neutral-200 dark:border-zinc-800 rounded-2xl flex items-center justify-between transition-all"
               >
                 <div 
                   className="cursor-pointer space-y-1 flex-1"
@@ -77,17 +77,17 @@ export const SavedTripsModal: React.FC<SavedTripsModalProps> = ({
                     onClose();
                   }}
                 >
-                  <div className="flex items-center gap-2 font-bold text-xs text-neutral-900">
+                  <div className="flex items-center gap-2 font-bold text-xs text-neutral-900 dark:text-zinc-50">
                     <span>{item.fromName}</span>
                     <ArrowRight className="w-3.5 h-3.5 text-neutral-400" />
                     <span>{item.toName}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-[11px] text-neutral-500">
+                  <div className="flex items-center gap-2 text-[11px] text-neutral-500 dark:text-zinc-400">
                     <span>{item.route.stationCount} stations</span>
                     <span>•</span>
                     <span>{item.route.interchangeCount} changes</span>
                     <span>•</span>
-                    <span className="font-semibold text-neutral-800">₹{item.route.fare.tokenFare}</span>
+                    <span className="font-semibold text-neutral-800 dark:text-zinc-200">₹{item.route.fare.tokenFare}</span>
                   </div>
                 </div>
 

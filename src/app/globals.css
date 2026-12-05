@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #F5F6F7;
   --surface: #FFFFFF;
@@ -8,7 +10,7 @@
   --text-primary: #171717;
   --text-secondary: #6B6B6B;
   --text-muted: #9A9A9A;
-  
+
   --line-red: #E21836;
   --line-yellow: #FFC600;
   --line-blue: #0072CE;
@@ -20,6 +22,20 @@
   --line-airport: #FF7300;
   --line-aqua: #00B4D8;
   --line-rapid: #8E24AA;
+}
+
+.dark {
+  --background: #09090B;
+  --surface: #111114;
+  --surface-muted: #18181D;
+  --border: #27272A;
+  --text-primary: #FAFAFA;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+}
+
+html {
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 body {
@@ -44,7 +60,14 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #9CA3AF;
 }
+.dark ::-webkit-scrollbar-thumb {
+  background: #3F3F46;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #52525B;
+}
 
+/* SaaS Animations */
 @keyframes pulseGlow {
   0%, 100% {
     transform: scale(1);
@@ -56,8 +79,54 @@ body {
   }
 }
 
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes subtleWobble {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-6deg);
+  }
+  75% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
 .animate-pulse-glow {
   animation: pulseGlow 2s infinite ease-in-out;
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hover-wobble:hover {
+  animation: subtleWobble 0.35s ease-in-out;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, rgba(161,161,170,0.08) 25%, rgba(161,161,170,0.18) 50%, rgba(161,161,170,0.08) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
 }
 
 .glass-panel {
@@ -65,11 +134,28 @@ body {
   backdrop-filter: blur(12px);
   border: 1px solid #E4E5E7;
 }
+.dark .glass-panel {
+  background: rgba(17, 17, 20, 0.92);
+  border: 1px solid #27272A;
+}
 
 .card-hover-shadow {
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease;
 }
 .card-hover-shadow:hover {
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.08), 0 4px 10px -4px rgba(0, 0, 0, 0.04);
   border-color: #D1D5DB;
+}
+.dark .card-hover-shadow:hover {
+  box-shadow: 0 14px 32px -6px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  border-color: #3F3F46;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -445,7 +445,8 @@
       "haiderpur badli mor"
     ],
     "lines": [
-      "yellow"
+      "yellow",
+      "magenta"
     ],
     "x": 440,
     "y": 200,
@@ -2455,7 +2456,8 @@
       "majlis park"
     ],
     "lines": [
-      "pink"
+      "pink",
+      "magenta"
     ],
     "x": 450,
     "y": 260,
@@ -2799,6 +2801,118 @@
     "active": true
   },
   {
+    "id": "yamuna-vihar",
+    "name": "Yamuna Vihar",
+    "aliases": [
+      "yamuna vihar"
+    ],
+    "lines": [
+      "pink"
+    ],
+    "x": 675,
+    "y": 320,
+    "zone": "delhi",
+    "active": true
+  },
+  {
+    "id": "bhajanpura",
+    "name": "Bhajanpura",
+    "aliases": [
+      "bhajanpura"
+    ],
+    "lines": [
+      "pink"
+    ],
+    "x": 655,
+    "y": 295,
+    "zone": "delhi",
+    "active": true
+  },
+  {
+    "id": "khajuri-khas",
+    "name": "Khajuri Khas",
+    "aliases": [
+      "khajuri khas"
+    ],
+    "lines": [
+      "pink"
+    ],
+    "x": 630,
+    "y": 275,
+    "zone": "delhi",
+    "active": true
+  },
+  {
+    "id": "nanaksar-sonia-vihar",
+    "name": "Nanaksar - Sonia Vihar",
+    "aliases": [
+      "nanaksar - sonia vihar"
+    ],
+    "lines": [
+      "pink"
+    ],
+    "x": 600,
+    "y": 255,
+    "zone": "delhi",
+    "active": true
+  },
+  {
+    "id": "soorghat",
+    "name": "Soorghat",
+    "aliases": [
+      "soorghat"
+    ],
+    "lines": [
+      "pink"
+    ],
+    "x": 570,
+    "y": 240,
+    "zone": "delhi",
+    "active": true
+  },
+  {
+    "id": "jagatpur-wazirabad",
+    "name": "Jagatpur - Wazirabad",
+    "aliases": [
+      "jagatpur - wazirabad"
+    ],
+    "lines": [
+      "pink"
+    ],
+    "x": 540,
+    "y": 230,
+    "zone": "delhi",
+    "active": true
+  },
+  {
+    "id": "jharoda-majra",
+    "name": "Jharoda Majra",
+    "aliases": [
+      "jharoda majra"
+    ],
+    "lines": [
+      "pink"
+    ],
+    "x": 510,
+    "y": 225,
+    "zone": "delhi",
+    "active": true
+  },
+  {
+    "id": "burari",
+    "name": "Burari",
+    "aliases": [
+      "burari"
+    ],
+    "lines": [
+      "pink"
+    ],
+    "x": 480,
+    "y": 235,
+    "zone": "delhi",
+    "active": true
+  },
+  {
     "id": "gokulpuri",
     "name": "Gokulpuri",
     "aliases": [
@@ -2837,6 +2951,20 @@
     ],
     "x": 750,
     "y": 260,
+    "zone": "delhi",
+    "active": true
+  },
+  {
+    "id": "krishna-park-extension",
+    "name": "Krishna Park Extension",
+    "aliases": [
+      "krishna park extension"
+    ],
+    "lines": [
+      "magenta"
+    ],
+    "x": 330,
+    "y": 515,
     "zone": "delhi",
     "active": true
   },
@@ -3131,6 +3259,76 @@
     ],
     "x": 840,
     "y": 725,
+    "zone": "delhi",
+    "active": true
+  },
+  {
+    "id": "bhalswa",
+    "name": "Bhalswa",
+    "aliases": [
+      "bhalswa"
+    ],
+    "lines": [
+      "magenta"
+    ],
+    "x": 445,
+    "y": 235,
+    "zone": "delhi",
+    "active": true
+  },
+  {
+    "id": "pitampura-north",
+    "name": "Pitampura North",
+    "aliases": [
+      "pitampura north"
+    ],
+    "lines": [
+      "magenta"
+    ],
+    "x": 405,
+    "y": 215,
+    "zone": "delhi",
+    "active": true
+  },
+  {
+    "id": "prashant-vihar",
+    "name": "Prashant Vihar",
+    "aliases": [
+      "prashant vihar"
+    ],
+    "lines": [
+      "magenta"
+    ],
+    "x": 375,
+    "y": 235,
+    "zone": "delhi",
+    "active": true
+  },
+  {
+    "id": "madhuban-chowk",
+    "name": "Madhuban Chowk",
+    "aliases": [
+      "madhuban chowk"
+    ],
+    "lines": [
+      "magenta"
+    ],
+    "x": 345,
+    "y": 255,
+    "zone": "delhi",
+    "active": true
+  },
+  {
+    "id": "deepali-chowk",
+    "name": "Deepali Chowk",
+    "aliases": [
+      "deepali chowk"
+    ],
+    "lines": [
+      "magenta"
+    ],
+    "x": 315,
+    "y": 275,
     "zone": "delhi",
     "active": true
   },

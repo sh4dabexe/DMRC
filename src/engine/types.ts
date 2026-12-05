@@ -70,6 +70,12 @@ export interface FareBreakdown {
   discountAppliedPercent: number;
   currency: string;
   slabApplied: string;
+  fareDistanceKm?: number;
+  regularFarePart?: number;
+  airportFarePart?: number;
+  aquaFarePart?: number;
+  smartCardSavings?: number;
+  fareRuleNote?: string;
 }
 
 export interface MetroRoute {

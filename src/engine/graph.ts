@@ -219,7 +219,7 @@ export class MetroGraph {
     }
 
     const rawCandidates: PathCandidate[] = [];
-    const maxSearchCandidates = 200;
+    const maxSearchCandidates = 600;
 
     // DFS with branch pruning:
     // state: current station, current line, visited stations array, lines used, edge distances, edge times, interchange count, total dist, train time
@@ -431,26 +431,31 @@ export class MetroGraph {
       // Unique lines used
       const linesUsed = Array.from(new Set(cand.lines));
 
-      // Check if candidate route utilizes Orange Line (Airport Express)
+      // Check if candidate route utilizes Orange Line (Airport Express) or Aqua Line (NMRC)
       let airportDistance = 0;
+      let aquaDistance = 0;
       for (let i = 0; i < cand.lines.length; i++) {
         if (cand.lines[i] === 'airport') {
           airportDistance += cand.edgeDistances[i];
+        } else if (cand.lines[i] === 'aqua') {
+          aquaDistance += cand.edgeDistances[i];
         }
       }
 
       // Calculate Fare:
-      // Regular metro journeys have a FIXED station-to-station fare based on shortest distance.
-      // Exception: Orange Line (Airport Express) routes calculate their specific airport premium fare.
-      const fare = calculateFare(
-        airportDistance > 0 ? cand.totalDistance : shortestRegularDist,
-        {
-          isSundayOrHoliday: options.isSundayOrHoliday,
-          departureTime: options.departureTime,
-          isAirportExpress: airportDistance > 0,
-          airportDistanceKm: airportDistance
-        }
-      );
+      // Regular metro journeys have a FIXED station-to-station fare based on shortest regular network distance.
+      // Exception: Orange Line (Airport Express) and Aqua Line (NMRC) routes calculate their specific operator/corridor fare.
+      const effectiveDistance = (airportDistance > 0 || aquaDistance > 0)
+        ? cand.totalDistance
+        : shortestRegularDist;
+
+      const fare = calculateFare(effectiveDistance, {
+        isSundayOrHoliday: options.isSundayOrHoliday,
+        departureTime: options.departureTime,
+        isAirportExpress: airportDistance > 0,
+        airportDistanceKm: airportDistance,
+        aquaDistanceKm: aquaDistance
+      });
 
       // Calculate Timing
       const timing = calculateTiming(

@@ -275,7 +275,7 @@
     "textColor": "#FFFFFF",
     "operator": "DMRC",
     "active": true,
-    "description": "Majlis Park to Shiv Vihar (Ring Line)",
+    "description": "Majlis Park – Maujpur-Babarpur Ring & Shiv Vihar Corridor",
     "stationIds": [
       "majlis-park",
       "azadpur",
@@ -312,6 +312,18 @@
       "welcome",
       "jaffrabad",
       "maujpur-babarpur",
+      "yamuna-vihar",
+      "bhajanpura",
+      "khajuri-khas",
+      "nanaksar-sonia-vihar",
+      "soorghat",
+      "jagatpur-wazirabad",
+      "jharoda-majra",
+      "burari",
+      "majlis-park"
+    ],
+    "branchStationIds": [
+      "maujpur-babarpur",
       "gokulpuri",
       "johri-enclave",
       "shiv-vihar"
@@ -326,6 +338,7 @@
     "active": true,
     "description": "Janakpuri West to Botanical Garden",
     "stationIds": [
+      "krishna-park-extension",
       "janakpuri-west",
       "dabri-mor-janakpuri-south",
       "dashrath-puri",
@@ -351,6 +364,15 @@
       "kalindi-kunj",
       "okhla-bird-sanctuary",
       "botanical-garden"
+    ],
+    "branchStationIds": [
+      "majlis-park",
+      "bhalswa",
+      "haiderpur-badli-mor",
+      "pitampura-north",
+      "prashant-vihar",
+      "madhuban-chowk",
+      "deepali-chowk"
     ]
   },
   {

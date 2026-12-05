@@ -149,7 +149,7 @@ export default function Home() {
   const selectedRoute = queryResult?.routes.find(r => r.id === selectedRouteId) || queryResult?.routes[0] || null;
 
   return (
-    <div className="flex h-screen bg-[#F5F6F7] text-neutral-900 overflow-hidden font-sans">
+    <div className="flex h-screen bg-[#F5F6F7] dark:bg-[#09090B] text-neutral-900 dark:text-zinc-50 overflow-hidden font-sans transition-colors duration-200">
       {/* Sidebar for Desktop */}
       <Sidebar
         activeTab={activeTab}
@@ -219,42 +219,62 @@ export default function Home() {
                   />
 
                   {errorMsg && (
-                    <div className="p-4 bg-red-50 border border-red-200 rounded-2xl text-xs text-red-700 font-semibold">
+                    <div className="p-4 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 rounded-2xl text-xs text-red-700 dark:text-red-300 font-semibold animate-fade-slide-up">
                       {errorMsg}
+                    </div>
+                  )}
+
+                  {/* Loading Skeletons */}
+                  {isLoading && (
+                    <div className="space-y-3.5 animate-fade-slide-up">
+                      <div className="h-20 rounded-2xl border border-[#E4E5E7] dark:border-zinc-800 bg-white dark:bg-[#111114] p-4 space-y-2.5">
+                        <div className="h-4 w-48 rounded-md skeleton-shimmer" />
+                        <div className="h-3 w-72 rounded-md skeleton-shimmer" />
+                      </div>
+                      {[0, 1].map((idx) => (
+                        <div key={idx} className="h-48 rounded-2xl border border-[#E4E5E7] dark:border-zinc-800 bg-white dark:bg-[#111114] p-5 space-y-4">
+                          <div className="flex justify-between">
+                            <div className="h-5 w-32 rounded-md skeleton-shimmer" />
+                            <div className="h-7 w-28 rounded-lg skeleton-shimmer" />
+                          </div>
+                          <div className="h-16 w-full rounded-xl skeleton-shimmer" />
+                          <div className="h-6 w-3/4 rounded-md skeleton-shimmer" />
+                        </div>
+                      ))}
                     </div>
                   )}
 
                   {/* Empty State before search */}
                   {!queryResult && !isLoading && (
-                    <div className="bg-white rounded-2xl border border-[#E4E5E7] p-8 text-center shadow-xs space-y-3">
-                      <div className="w-12 h-12 rounded-2xl bg-neutral-100 flex items-center justify-center mx-auto text-neutral-500">
-                        <Navigation className="w-6 h-6 text-neutral-600" />
+                    <div className="bg-white dark:bg-[#111114] rounded-2xl border border-[#E4E5E7] dark:border-zinc-800/90 p-8 text-center shadow-xs space-y-3 animate-fade-slide-up">
+                      <div className="w-12 h-12 rounded-2xl bg-neutral-100 dark:bg-zinc-900 flex items-center justify-center mx-auto text-neutral-500 dark:text-zinc-400">
+                        <Navigation className="w-6 h-6 text-neutral-600 dark:text-zinc-300" />
                       </div>
                       <div>
-                        <h4 className="font-bold text-sm text-neutral-900">Choose Departure & Destination</h4>
-                        <p className="text-xs text-neutral-500 max-w-sm mx-auto mt-1">
-                          Select your departure station and destination station above or pick a popular commute to compare multi-route options and official fares.
+                        <h4 className="font-bold text-sm text-neutral-900 dark:text-zinc-100">Choose Departure & Destination</h4>
+                        <p className="text-xs text-neutral-500 dark:text-zinc-400 max-w-sm mx-auto mt-1">
+                          Select your departure and destination stations above to compare multi-route options, interchange hubs, and official DMRC fares.
                         </p>
                       </div>
                     </div>
                   )}
 
                   {/* Search Results Section */}
-                  {queryResult && (
-                    <div className="space-y-4 animate-in fade-in duration-200">
+                  {queryResult && !isLoading && (
+                    <div className="space-y-4 animate-fade-slide-up">
                       {/* Header info badge with Share Button */}
-                      <div className="bg-white rounded-2xl border border-[#E4E5E7] p-4 flex items-center justify-between shadow-xs">
+                      <div className="bg-white dark:bg-[#111114] rounded-2xl border border-[#E4E5E7] dark:border-zinc-800/90 p-4 flex items-center justify-between shadow-xs">
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-bold text-sm text-neutral-900">
+                            <span className="font-bold text-sm text-neutral-900 dark:text-zinc-50">
                               {queryResult.from.name}
                             </span>
-                            <ArrowRight className="w-3.5 h-3.5 text-neutral-400" />
-                            <span className="font-bold text-sm text-neutral-900">
+                            <ArrowRight className="w-3.5 h-3.5 text-neutral-400 dark:text-zinc-500" />
+                            <span className="font-bold text-sm text-neutral-900 dark:text-zinc-50">
                               {queryResult.to.name}
                             </span>
                           </div>
-                          <p className="text-xs text-neutral-500 mt-0.5">
+                          <p className="text-xs text-neutral-500 dark:text-zinc-400 mt-0.5">
                             {queryResult.routes.length === 1 
                               ? 'Direct Route Found (0 Interchanges)' 
                               : `${queryResult.routes.length} Meaningful Routes (Baseline ${queryResult.minimumStations} stations, within +10 window)`
@@ -266,27 +286,27 @@ export default function Home() {
                           <button
                             type="button"
                             onClick={handleCopyLink}
-                            className="px-2.5 py-1.5 rounded-xl border border-neutral-200 bg-neutral-50 hover:bg-neutral-100 text-xs font-semibold text-neutral-700 flex items-center gap-1.5 transition-all"
+                            className="px-2.5 py-1.5 rounded-xl border border-neutral-200 dark:border-zinc-800 bg-neutral-50 dark:bg-zinc-900 hover:bg-neutral-100 dark:hover:bg-zinc-800 text-xs font-semibold text-neutral-700 dark:text-zinc-300 flex items-center gap-1.5 transition-all"
                             title="Share route link"
                           >
                             {copiedLink ? (
                               <>
-                                <Check className="w-3.5 h-3.5 text-emerald-600" />
-                                <span className="text-emerald-700">Link Copied!</span>
+                                <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                                <span className="text-emerald-700 dark:text-emerald-300">Link Copied!</span>
                               </>
                             ) : (
                               <>
-                                <Share2 className="w-3.5 h-3.5 text-neutral-500" />
+                                <Share2 className="w-3.5 h-3.5 text-neutral-500 dark:text-zinc-400" />
                                 <span className="hidden sm:inline">Share</span>
                               </>
                             )}
                           </button>
 
-                          <div className="text-right pl-2 border-l border-neutral-100">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block">
+                          <div className="text-right pl-2 border-l border-neutral-100 dark:border-zinc-800">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 dark:text-zinc-500 block">
                               Shortest
                             </span>
-                            <span className="text-sm font-extrabold text-neutral-900">
+                            <span className="text-sm font-extrabold text-neutral-900 dark:text-zinc-50">
                               {queryResult.minimumStations} stn
                             </span>
                           </div>
@@ -302,7 +322,7 @@ export default function Home() {
 
                       {/* Route Cards List */}
                       <div className="space-y-3.5">
-                        {queryResult.routes.map((route) => {
+                        {queryResult.routes.map((route, idx) => {
                           const isSaved = savedTrips.some(
                             t => t.fromId === queryResult.from.id && t.toId === queryResult.to.id
                           );
@@ -310,6 +330,7 @@ export default function Home() {
                             <RouteCard
                               key={route.id}
                               route={route}
+                              index={idx}
                               isSelected={route.id === selectedRouteId}
                               onSelect={() => setSelectedRouteId(route.id)}
                               onSave={handleSaveTrip}
@@ -355,37 +376,37 @@ export default function Home() {
                   </div>
 
                   {/* Quick Status and Tools Card */}
-                  <div className="bg-white rounded-2xl border border-[#E4E5E7] p-4.5 shadow-xs space-y-3">
+                  <div className="bg-white dark:bg-[#111114] rounded-2xl border border-[#E4E5E7] dark:border-zinc-800/90 p-4.5 shadow-xs space-y-3 transition-colors duration-200">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                        <span className="font-bold text-xs text-neutral-900">DMRC Network Status</span>
+                        <span className="font-bold text-xs text-neutral-900 dark:text-zinc-100">DMRC Network Status</span>
                       </div>
-                      <span className="text-[10px] text-neutral-400 font-medium">Verified Operational</span>
+                      <span className="text-[10px] text-neutral-400 dark:text-zinc-500 font-medium">Verified Operational</span>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2 text-xs pt-1">
                       <button
                         type="button"
                         onClick={() => setShowFareModal(true)}
-                        className="p-2.5 rounded-xl border border-neutral-200 bg-neutral-50 hover:bg-neutral-100 flex items-center gap-2 transition-all font-semibold text-neutral-800 text-left"
+                        className="p-2.5 rounded-xl border border-neutral-200 dark:border-zinc-800 bg-neutral-50 dark:bg-zinc-900/70 hover:bg-neutral-100 dark:hover:bg-zinc-800 flex items-center gap-2 transition-all font-semibold text-neutral-800 dark:text-zinc-200 text-left hover:scale-[1.01] active:scale-[0.99]"
                       >
-                        <CreditCard className="w-4 h-4 text-neutral-500 shrink-0" />
+                        <CreditCard className="w-4 h-4 text-neutral-500 dark:text-zinc-400 shrink-0" />
                         <div>
                           <div>Fare Slab Calculator</div>
-                          <div className="text-[10px] text-neutral-400 font-normal">Token & Smart Card</div>
+                          <div className="text-[10px] text-neutral-400 dark:text-zinc-500 font-normal">Token & Smart Card</div>
                         </div>
                       </button>
 
                       <button
                         type="button"
                         onClick={() => setShowTimingsModal(true)}
-                        className="p-2.5 rounded-xl border border-neutral-200 bg-neutral-50 hover:bg-neutral-100 flex items-center gap-2 transition-all font-semibold text-neutral-800 text-left"
+                        className="p-2.5 rounded-xl border border-neutral-200 dark:border-zinc-800 bg-neutral-50 dark:bg-zinc-900/70 hover:bg-neutral-100 dark:hover:bg-zinc-800 flex items-center gap-2 transition-all font-semibold text-neutral-800 dark:text-zinc-200 text-left hover:scale-[1.01] active:scale-[0.99]"
                       >
-                        <Clock className="w-4 h-4 text-neutral-500 shrink-0" />
+                        <Clock className="w-4 h-4 text-neutral-500 dark:text-zinc-400 shrink-0" />
                         <div>
                           <div>First & Last Metro</div>
-                          <div className="text-[10px] text-neutral-400 font-normal">Service windows</div>
+                          <div className="text-[10px] text-neutral-400 dark:text-zinc-500 font-normal">Service windows</div>
                         </div>
                       </button>
                     </div>
@@ -398,12 +419,12 @@ export default function Home() {
         )}
 
         {/* Mobile Bottom Navigation Bar */}
-        <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-neutral-200 px-2 py-2 flex items-center justify-around z-40">
+        <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 dark:bg-[#111114]/95 backdrop-blur-md border-t border-neutral-200 dark:border-zinc-800 px-2 py-2 flex items-center justify-around z-40 transition-colors">
           <button
             type="button"
             onClick={() => setActiveTab('planner')}
             className={`flex flex-col items-center gap-1 text-[10px] font-semibold ${
-              activeTab === 'planner' ? 'text-black font-bold' : 'text-neutral-500'
+              activeTab === 'planner' ? 'text-black dark:text-white font-bold' : 'text-neutral-500 dark:text-zinc-400'
             }`}
           >
             <Navigation className="w-4 h-4" />
@@ -413,7 +434,7 @@ export default function Home() {
             type="button"
             onClick={() => setActiveTab('map')}
             className={`flex flex-col items-center gap-1 text-[10px] font-semibold ${
-              activeTab === 'map' ? 'text-black font-bold' : 'text-neutral-500'
+              activeTab === 'map' ? 'text-black dark:text-white font-bold' : 'text-neutral-500 dark:text-zinc-400'
             }`}
           >
             <MapIcon className="w-4 h-4" />
@@ -422,7 +443,7 @@ export default function Home() {
           <button
             type="button"
             onClick={() => setShowAiModal(true)}
-            className="flex flex-col items-center gap-1 text-[10px] font-semibold text-purple-700"
+            className="flex flex-col items-center gap-1 text-[10px] font-semibold text-purple-700 dark:text-purple-400"
           >
             <Sparkles className="w-4 h-4" />
             <span>AI Helper</span>
@@ -430,7 +451,7 @@ export default function Home() {
           <button
             type="button"
             onClick={() => setShowFareModal(true)}
-            className="flex flex-col items-center gap-1 text-[10px] font-semibold text-neutral-500 hover:text-black"
+            className="flex flex-col items-center gap-1 text-[10px] font-semibold text-neutral-500 dark:text-zinc-400 hover:text-black dark:hover:text-white"
           >
             <CreditCard className="w-4 h-4" />
             <span>Fares</span>
@@ -438,7 +459,7 @@ export default function Home() {
           <button
             type="button"
             onClick={() => setShowTimingsModal(true)}
-            className="flex flex-col items-center gap-1 text-[10px] font-semibold text-neutral-500 hover:text-black"
+            className="flex flex-col items-center gap-1 text-[10px] font-semibold text-neutral-500 dark:text-zinc-400 hover:text-black dark:hover:text-white"
           >
             <Clock className="w-4 h-4" />
             <span>Timings</span>
@@ -446,7 +467,7 @@ export default function Home() {
           <button
             type="button"
             onClick={() => setShowSavedModal(true)}
-            className="flex flex-col items-center gap-1 text-[10px] font-semibold text-neutral-500 hover:text-black"
+            className="flex flex-col items-center gap-1 text-[10px] font-semibold text-neutral-500 dark:text-zinc-400 hover:text-black dark:hover:text-white"
           >
             <Bookmark className="w-4 h-4" />
             <span>Saved</span>

@@ -2,8 +2,8 @@
   "version": "2026.10.1",
   "verifiedAt": "2026-10-05",
   "source": "Delhi Metro Rail Corporation (DMRC) Official",
-  "stationCount": 261,
+  "stationCount": 275,
   "linesCount": 14,
-  "interchangesCount": 27,
-  "connectionsCount": 277
+  "interchangesCount": 29,
+  "connectionsCount": 295
 }

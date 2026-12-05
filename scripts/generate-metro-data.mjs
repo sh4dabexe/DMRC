@@ -91,7 +91,7 @@ const lines = [
     textColor: "#FFFFFF",
     operator: "DMRC",
     active: true,
-    description: "Majlis Park to Shiv Vihar (Ring Line)"
+    description: "Majlis Park – Maujpur-Babarpur Ring & Shiv Vihar Corridor"
   },
   {
     id: "magenta",
@@ -385,12 +385,25 @@ const rawLinesData = {
     { name: "East Azad Nagar", x: 705, y: 435 },
     { name: "Welcome", x: 680, y: 410, interchange: true },
     { name: "Jaffrabad", x: 685, y: 380 },
-    { name: "Maujpur - Babarpur", x: 695, y: 350 },
+    { name: "Maujpur - Babarpur", x: 695, y: 350, interchange: true },
+    { name: "Yamuna Vihar", x: 675, y: 320 },
+    { name: "Bhajanpura", x: 655, y: 295 },
+    { name: "Khajuri Khas", x: 630, y: 275 },
+    { name: "Nanaksar - Sonia Vihar", x: 600, y: 255 },
+    { name: "Soorghat", x: 570, y: 240 },
+    { name: "Jagatpur - Wazirabad", x: 540, y: 230 },
+    { name: "Jharoda Majra", x: 510, y: 225 },
+    { name: "Burari", x: 480, y: 235 },
+    { name: "Majlis Park", x: 450, y: 260, interchange: true }
+  ],
+  "pink-spur": [
+    { name: "Maujpur - Babarpur", x: 695, y: 350, interchange: true },
     { name: "Gokulpuri", x: 710, y: 320 },
     { name: "Johri Enclave", x: 730, y: 290 },
     { name: "Shiv Vihar", x: 750, y: 260 }
   ],
   magenta: [
+    { name: "Krishna Park Extension", x: 330, y: 515 },
     { name: "Janakpuri West", x: 350, y: 535, interchange: true },
     { name: "Dabri Mor - Janakpuri South", x: 335, y: 565 },
     { name: "Dashrath Puri", x: 320, y: 595 },
@@ -416,6 +429,15 @@ const rawLinesData = {
     { name: "Kalindi Kunj", x: 825, y: 735 },
     { name: "Okhla Bird Sanctuary", x: 840, y: 725 },
     { name: "Botanical Garden", x: 850, y: 715, interchange: true }
+  ],
+  "magenta-north": [
+    { name: "Majlis Park", x: 450, y: 260, interchange: true },
+    { name: "Bhalswa", x: 445, y: 235 },
+    { name: "Haiderpur Badli Mor", x: 440, y: 200, interchange: true },
+    { name: "Pitampura North", x: 405, y: 215 },
+    { name: "Prashant Vihar", x: 375, y: 235 },
+    { name: "Madhuban Chowk", x: 345, y: 255, interchange: true },
+    { name: "Deepali Chowk", x: 315, y: 275 }
   ],
   grey: [
     { name: "Dwarka", x: 245, y: 585, interchange: true },
@@ -475,7 +497,8 @@ const stationsMap = new Map();
 const connections = [];
 const interchangesMap = new Map();
 
-for (const [lineId, stationList] of Object.entries(rawLinesData)) {
+for (const [rawLineKey, stationList] of Object.entries(rawLinesData)) {
+  const lineId = rawLineKey === 'pink-spur' ? 'pink' : rawLineKey === 'magenta-north' ? 'magenta' : rawLineKey;
   for (let i = 0; i < stationList.length; i++) {
     const raw = stationList[i];
     const id = slugify(raw.name);
@@ -541,6 +564,26 @@ connections.push({
   line: "interchange-walk",
   distance_km: 0.4,
   travel_time_min: 5,
+  bidirectional: true
+});
+
+// Special Foot / Walk Interchange between Pink Line (Durgabai Deshmukh South Campus) and Airport Express (Dhaula Kuan)
+connections.push({
+  from: slugify("Durgabai Deshmukh South Campus"),
+  to: slugify("Dhaula Kuan"),
+  line: "interchange-walk",
+  distance_km: 1.2,
+  travel_time_min: 6,
+  bidirectional: true
+});
+
+// Special Foot / Walk Interchange between Red Line (Pitampura) and Magenta Line North (Madhuban Chowk)
+connections.push({
+  from: slugify("Pitampura"),
+  to: slugify("Madhuban Chowk"),
+  line: "interchange-walk",
+  distance_km: 0.2,
+  travel_time_min: 3,
   bidirectional: true
 });
 
@@ -626,10 +669,20 @@ const metadata = {
 };
 
 // Write files to src/data
-const linesWithStations = lines.map(line => ({
-  ...line,
-  stationIds: rawLinesData[line.id] ? rawLinesData[line.id].map(s => slugify(s.name)) : []
-}));
+const linesWithStations = lines.map(line => {
+  const extra = {};
+  if (line.id === 'pink' && rawLinesData['pink-spur']) {
+    extra.branchStationIds = rawLinesData['pink-spur'].map(s => slugify(s.name));
+  }
+  if (line.id === 'magenta' && rawLinesData['magenta-north']) {
+    extra.branchStationIds = rawLinesData['magenta-north'].map(s => slugify(s.name));
+  }
+  return {
+    ...line,
+    stationIds: rawLinesData[line.id] ? rawLinesData[line.id].map(s => slugify(s.name)) : [],
+    ...extra
+  };
+});
 fs.writeFileSync(path.join(dataDir, 'lines.json'), JSON.stringify(linesWithStations, null, 2));
 fs.writeFileSync(path.join(dataDir, 'stations.json'), JSON.stringify(stations, null, 2));
 fs.writeFileSync(path.join(dataDir, 'connections.json'), JSON.stringify(connections, null, 2));
