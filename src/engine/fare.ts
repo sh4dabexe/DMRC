@@ -131,8 +131,8 @@ export function calculateFare(
     tokenFare = regularFarePart;
     slabApplied = reg.slabLabel;
     fareRuleNote = isSunday
-      ? 'Sunday / National Holiday discounted DMRC slab based on shortest network distance.'
-      : 'Standard Mon–Sat DMRC slab based on shortest network distance.';
+      ? 'Official DMRC Sunday / Holiday discounted slab (shortest-route rule).'
+      : 'Official DMRC weekday slab calculated from this route\'s rail-track distance.';
   }
 
   // NMRC Aqua Line uses a separate ticketing system

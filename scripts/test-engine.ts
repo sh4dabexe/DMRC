@@ -51,18 +51,17 @@ for (const route of multiResult.routes) {
   }
 }
 
-// Verify that all regular routes (excluding orange line exception) have identical fixed fare
+// Verify that each regular route calculates its fare from its own rail-track distance:
+// Routes in the same slab share that slab's fare, while routes crossing into a higher slab reflect their own slab.
 const regularRoutes = multiResult.routes.filter(r => !r.linesUsed.includes('airport'));
-if (regularRoutes.length > 1) {
-  const baseFare = regularRoutes[0].fare.tokenFare;
-  for (const r of regularRoutes) {
-    if (r.fare.tokenFare !== baseFare) {
-      console.error(`FAIL: Inconsistent regular fare! Route ${r.routeNumber} has ₹${r.fare.tokenFare} != base ₹${baseFare}`);
-      process.exit(1);
-    }
+for (const r of regularRoutes) {
+  const expected = calculateFare(r.distance_km, { isSundayOrHoliday: false, departureTime: '10:00' });
+  if (r.fare.tokenFare !== expected.tokenFare) {
+    console.error(`FAIL: Route ${r.routeNumber} (${r.distance_km} km) got ₹${r.fare.tokenFare}, expected ₹${expected.tokenFare}`);
+    process.exit(1);
   }
-  console.log(`PASS: Verified fixed regular fare (₹${baseFare}) across all ${regularRoutes.length} alternative regular routes.`);
 }
+console.log(`PASS: Verified route-specific rail-track distance fares across all ${regularRoutes.length} regular routes (same slab = same fare, different slab = different fare).`);
 
 // Verify strict ranking:
 // 1. stations ASC
@@ -79,18 +78,25 @@ for (let i = 1; i < multiResult.routes.length; i++) {
 }
 console.log("PASS: Multi-routes strictly ranked by Stations ASC -> Interchanges ASC.");
 
-// Test 3: Fare Calculation Slabs & Discounts
-console.log("\n--- TEST 3: DMRC Fare Calculation ---");
+// Test 3: Fare Calculation Slabs, Exact Boundaries (2, 5, 12, 21, 32 km) & Sunday/Holiday Rules
+console.log("\n--- TEST 3: DMRC Fare Slabs & Boundary Conditions ---");
 const testCases = [
   { dist: 1.5, day: false, expToken: 11 },
-  { dist: 4.2, day: false, expToken: 21 },
-  { dist: 4.2, day: true, expToken: 11 }, // Sunday special
-  { dist: 9.0, day: false, expToken: 32 },
-  { dist: 9.0, day: true, expToken: 21 }, // Sunday special
-  { dist: 18.0, day: false, expToken: 43 },
-  { dist: 28.0, day: false, expToken: 54 },
-  { dist: 35.0, day: false, expToken: 64 },
-  { dist: 35.0, day: true, expToken: 54 } // Sunday special
+  { dist: 2.0, day: false, expToken: 11 },
+  { dist: 2.1, day: false, expToken: 21 },
+  { dist: 5.0, day: false, expToken: 21 },
+  { dist: 5.0, day: true, expToken: 11 },
+  { dist: 5.1, day: false, expToken: 32 },
+  { dist: 12.0, day: false, expToken: 32 },
+  { dist: 12.0, day: true, expToken: 21 },
+  { dist: 12.1, day: false, expToken: 43 },
+  { dist: 21.0, day: false, expToken: 43 },
+  { dist: 21.0, day: true, expToken: 32 },
+  { dist: 21.1, day: false, expToken: 54 },
+  { dist: 32.0, day: false, expToken: 54 },
+  { dist: 32.0, day: true, expToken: 43 },
+  { dist: 32.1, day: false, expToken: 64 },
+  { dist: 35.0, day: true, expToken: 54 }
 ];
 
 for (const tc of testCases) {
@@ -100,7 +106,7 @@ for (const tc of testCases) {
     process.exit(1);
   }
 }
-console.log("PASS: All official DMRC Fare Slabs and Sunday Special rules matched.");
+console.log("PASS: All official DMRC Fare Slabs, exact boundaries (2, 5, 12, 21, 32 km), and Sunday Special rules matched.");
 
 // Test 4: Smart Card Off-peak discount
 console.log("\n--- TEST 4: Smart Card Off-Peak Discount ---");
@@ -175,6 +181,44 @@ if (magentaExtResult.routes[0].interchangeCount !== 0) {
 }
 console.log("PASS: Magenta Line Krishna Park Extension verified.");
 
+// Test 10: Official DMRC Reference Journeys (Welcome -> Rajiv Chowk = ₹32, Welcome -> Dwarka Mor = ₹54)
+console.log("\n--- TEST 10: Reference Journeys & Sunday Shortest-Route Rule ---");
+const rcResult = metroGraph.findMultiRoutes("welcome", "rajiv-chowk", { isSundayOrHoliday: false, departureTime: "10:00" });
+if (!rcResult || rcResult.routes.length === 0) {
+  console.error("FAIL: No route found for Welcome -> Rajiv Chowk");
+  process.exit(1);
+}
+const rcRoute1 = rcResult.routes[0];
+console.log(`Welcome -> Rajiv Chowk Route 1: ${rcRoute1.distance_km} km | Fare: ₹${rcRoute1.fare.tokenFare} (${rcRoute1.fare.slabApplied})`);
+if (rcRoute1.fare.tokenFare !== 32) {
+  console.error(`FAIL: Expected ₹32 for Welcome -> Rajiv Chowk, got ₹${rcRoute1.fare.tokenFare}`);
+  process.exit(1);
+}
+
+const dmResult = metroGraph.findMultiRoutes("welcome", "dwarka-mor", { isSundayOrHoliday: false, departureTime: "10:00" });
+if (!dmResult || dmResult.routes.length === 0) {
+  console.error("FAIL: No route found for Welcome -> Dwarka Mor");
+  process.exit(1);
+}
+const dmRegular = dmResult.routes.find(r => !r.linesUsed.includes('airport'));
+if (!dmRegular) {
+  console.error("FAIL: Expected a regular route for Welcome -> Dwarka Mor");
+  process.exit(1);
+}
+console.log(`Welcome -> Dwarka Mor Regular Route: ${dmRegular.distance_km} km | Fare: ₹${dmRegular.fare.tokenFare} (${dmRegular.fare.slabApplied})`);
+if (dmRegular.fare.tokenFare !== 54) {
+  console.error(`FAIL: Expected ₹54 for Welcome -> Dwarka Mor, got ₹${dmRegular.fare.tokenFare}`);
+  process.exit(1);
+}
+
+// Sunday shortest-route rule check for Welcome -> Rajiv Chowk (shortest is 8.7 km -> 5-12 km Sunday slab = ₹21 across regular routes)
+const rcSunday = metroGraph.findMultiRoutes("welcome", "rajiv-chowk", { isSundayOrHoliday: true, departureTime: "10:00" });
+if (!rcSunday || rcSunday.routes.some(r => r.fare.tokenFare !== 21)) {
+  console.error("FAIL: Sunday shortest-route rule failed for Welcome -> Rajiv Chowk (expected ₹21)");
+  process.exit(1);
+}
+console.log("PASS: Welcome -> Rajiv Chowk (₹32 weekday / ₹21 Sunday) & Welcome -> Dwarka Mor (₹54 weekday) verified.");
+
 console.log("\n==========================================");
-console.log("ALL 9 ENGINE TESTS PASSED SUCCESSFULLY! ✓");
+console.log("ALL 10 ENGINE TESTS PASSED SUCCESSFULLY! ✓");
 console.log("==========================================");

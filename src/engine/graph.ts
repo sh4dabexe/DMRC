@@ -272,15 +272,16 @@ export class MetroGraph {
         // Prune excessive interchanges (no commuter takes > 3 interchanges in Delhi)
         if (nextChanges > 3) continue;
 
+        const isWalkEdge = edge.line === 'interchange-walk';
         dfs(
           edge.to,
           edge.line,
           [...visited, edge.to],
           [...linesUsed, edge.line],
-          [...edgeDists, edge.distance_km],
+          [...edgeDists, isWalkEdge ? 0 : edge.distance_km],
           [...edgeTimes, edge.travel_time_min],
           nextChanges,
-          totalDist + edge.distance_km,
+          totalDist + (isWalkEdge ? 0 : edge.distance_km),
           totalTime + edge.travel_time_min
         );
       }
@@ -443,11 +444,11 @@ export class MetroGraph {
       }
 
       // Calculate Fare:
-      // Regular metro journeys have a FIXED station-to-station fare based on shortest regular network distance.
-      // Exception: Orange Line (Airport Express) and Aqua Line (NMRC) routes calculate their specific operator/corridor fare.
-      const effectiveDistance = (airportDistance > 0 || aquaDistance > 0)
-        ? cand.totalDistance
-        : shortestRegularDist;
+      // - Weekday: Each route uses its own actual railway track distance (cand.totalDistance, excluding walk transfers).
+      // - Sunday / National Holiday: Follow DMRC's shortest-route rule for regular network journeys.
+      // - Airport Express (Orange Line) and Aqua Line (NMRC) always use their corridor/operator distances.
+      const useShortestForSunday = Boolean(options.isSundayOrHoliday) && airportDistance === 0 && aquaDistance === 0;
+      const effectiveDistance = useShortestForSunday ? shortestRegularDist : cand.totalDistance;
 
       const fare = calculateFare(effectiveDistance, {
         isSundayOrHoliday: options.isSundayOrHoliday,

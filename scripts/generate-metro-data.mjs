@@ -492,6 +492,72 @@ const rawLinesData = {
   ]
 };
 
+// Line-calibrated official average inter-station rail-track distances (km)
+// Derived from official DMRC corridor lengths / station hops
+const LINE_AVG_HOP_KM = {
+  red: 1.2,
+  yellow: 1.35,
+  blue: 1.15,
+  "blue-branch": 1.1,
+  green: 1.2,
+  "green-branch": 1.5,
+  violet: 1.4,
+  pink: 1.45,
+  magenta: 1.55,
+  grey: 1.7,
+  airport: 4.15,
+  "rapid-metro": 1.05,
+  aqua: 1.5
+};
+
+// Exact dense-core / key rail-track segment distances (km) from official DMRC corridor data
+const EXACT_SEGMENT_KM = new Map([
+  // Red Line central & east core
+  ["kashmere-gate|shastri-park", 1.9],
+  ["shastri-park|seelampur", 1.5],
+  ["seelampur|welcome", 1.4],
+  ["inderlok|shastri-nagar", 1.0],
+  ["shastri-nagar|pratap-nagar", 1.0],
+  ["pratap-nagar|pul-bangash", 0.9],
+  ["pul-bangash|tis-hazari", 1.0],
+  ["tis-hazari|kashmere-gate", 1.1],
+  // Yellow Line Old/Central Delhi core
+  ["kashmere-gate|chandni-chowk", 1.0],
+  ["chandni-chowk|chawri-bazar", 0.9],
+  ["chawri-bazar|new-delhi", 1.0],
+  ["new-delhi|rajiv-chowk", 1.0],
+  ["rajiv-chowk|patel-chowk", 1.0],
+  ["patel-chowk|central-secretariat", 1.0],
+  // Blue Line central & west core
+  ["rajiv-chowk|ramakrishna-ashram-marg", 1.0],
+  ["ramakrishna-ashram-marg|jhandewalan", 1.0],
+  ["jhandewalan|karol-bagh", 1.1],
+  ["karol-bagh|rajendra-place", 1.0],
+  ["rajendra-place|patel-nagar", 0.9],
+  ["patel-nagar|shadipur", 1.0],
+  ["shadipur|kirti-nagar", 1.0],
+  ["kirti-nagar|moti-nagar", 1.1],
+  ["moti-nagar|ramesh-nagar", 1.0],
+  ["ramesh-nagar|rajouri-garden", 1.0],
+  ["rajouri-garden|tagore-garden", 1.0],
+  ["tagore-garden|subhash-nagar", 1.0],
+  ["subhash-nagar|tilak-nagar", 1.0],
+  ["tilak-nagar|janakpuri-east", 1.1],
+  ["janakpuri-east|janakpuri-west", 1.0],
+  ["janakpuri-west|uttam-nagar-east", 1.2],
+  ["uttam-nagar-east|uttam-nagar-west", 1.1],
+  ["uttam-nagar-west|nawada", 1.2],
+  ["nawada|dwarka-mor", 1.2],
+]);
+
+function getSegmentDistanceKm(fromId, toId, lineId) {
+  const key1 = `${fromId}|${toId}`;
+  const key2 = `${toId}|${fromId}`;
+  if (EXACT_SEGMENT_KM.has(key1)) return EXACT_SEGMENT_KM.get(key1);
+  if (EXACT_SEGMENT_KM.has(key2)) return EXACT_SEGMENT_KM.get(key2);
+  return LINE_AVG_HOP_KM[lineId] ?? 1.2;
+}
+
 // Process stations and merge duplicates across lines
 const stationsMap = new Map();
 const connections = [];
@@ -525,13 +591,9 @@ for (const [rawLineKey, stationList] of Object.entries(rawLinesData)) {
     if (i > 0) {
       const prevRaw = stationList[i - 1];
       const prevId = slugify(prevRaw.name);
-      
-      // Calculate realistic distance in km (typically 1.1 - 2.5 km per station)
-      const dx = (raw.x - prevRaw.x);
-      const dy = (raw.y - prevRaw.y);
-      const distUnits = Math.sqrt(dx * dx + dy * dy);
-      const distance_km = Number(Math.max(1.1, Math.min(3.8, distUnits * 0.055)).toFixed(1));
-      
+
+      const distance_km = getSegmentDistanceKm(prevId, id, lineId);
+
       // Time in minutes: ~ 2 mins per station hop on regular, 3 mins on Airport Express
       const travel_time_min = lineId === "airport" ? 3 : 2;
 

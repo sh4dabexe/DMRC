@@ -215,7 +215,9 @@ export const RouteCard: React.FC<RouteCardProps> = ({
                 </div>
               </div>
               <div className="p-2.5 rounded-lg bg-neutral-50 dark:bg-zinc-950/60 border border-neutral-100 dark:border-zinc-800 col-span-2 sm:col-span-1">
-                <div className="text-[10px] uppercase font-semibold text-neutral-500 dark:text-zinc-400">Slab Applied</div>
+                <div className="text-[10px] uppercase font-semibold text-neutral-500 dark:text-zinc-400">
+                  Distance & Slab ({route.fare.fareDistanceKm ?? route.distance_km} km)
+                </div>
                 <div className="text-xs font-semibold text-neutral-800 dark:text-zinc-200 mt-0.5 truncate" title={route.fare.slabApplied}>
                   {route.fare.slabApplied}
                 </div>
