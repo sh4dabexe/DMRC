@@ -7,7 +7,6 @@ import {
   CreditCard,
   Clock,
   Bookmark,
-  Sparkles,
   Info,
   Sun,
   Moon,
@@ -19,7 +18,6 @@ interface SidebarProps {
   activeTab: 'planner' | 'map' | 'fares' | 'timings' | 'saved';
   setActiveTab: (tab: 'planner' | 'map' | 'fares' | 'timings' | 'saved') => void;
   savedTripsCount: number;
-  onOpenAiAssistant?: () => void;
 }
 
 interface NavItem {
@@ -32,8 +30,7 @@ interface NavItem {
 export const Sidebar: React.FC<SidebarProps> = ({
   activeTab,
   setActiveTab,
-  savedTripsCount,
-  onOpenAiAssistant
+  savedTripsCount
 }) => {
   const { theme, setTheme } = useTheme();
 
@@ -75,28 +72,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
           </div>
         </div>
-
-        {/* AI Assistant Quick Banner */}
-        {onOpenAiAssistant && (
-          <div className="px-3 pt-3">
-            <button
-              type="button"
-              onClick={onOpenAiAssistant}
-              className="w-full p-2.5 rounded-xl bg-gradient-to-r from-purple-50 to-indigo-50 dark:from-purple-950/40 dark:to-indigo-950/40 hover:from-purple-100 hover:to-indigo-100 dark:hover:from-purple-900/50 dark:hover:to-indigo-900/50 border border-purple-200/80 dark:border-purple-800/50 flex items-center justify-between text-left transition-all duration-200 group hover:scale-[1.01] active:scale-[0.99]"
-            >
-              <div className="flex items-center gap-2.5">
-                <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-purple-600 to-indigo-600 text-white flex items-center justify-center shadow-xs hover-wobble">
-                  <Sparkles className="w-3.5 h-3.5" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-purple-950 dark:text-purple-200">AI Journey Helper</div>
-                  <div className="text-[10px] text-purple-700 dark:text-purple-400 font-medium">Hinglish / Natural intent</div>
-                </div>
-              </div>
-              <span className="text-xs text-purple-400 group-hover:text-purple-700 dark:group-hover:text-purple-200 group-hover:translate-x-0.5 transition-all">→</span>
-            </button>
-          </div>
-        )}
 
         {/* Navigation Links */}
         <nav className="p-3 space-y-1">

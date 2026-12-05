@@ -10,10 +10,8 @@ import { InteractiveMetroMap } from '@/components/InteractiveMetroMap';
 import { FareCalculatorModal } from '@/components/FareCalculatorModal';
 import { TimingsModal } from '@/components/TimingsModal';
 import { SavedTripsModal } from '@/components/SavedTripsModal';
-import { AiAssistantModal } from '@/components/AiAssistantModal';
 import { Station, MetroRoute, RouteQueryResult } from '@/engine/types';
 import { 
-  Sparkles, 
   Map as MapIcon, 
   Navigation, 
   CreditCard, 
@@ -42,7 +40,6 @@ export default function Home() {
   const [showFareModal, setShowFareModal] = useState(false);
   const [showTimingsModal, setShowTimingsModal] = useState(false);
   const [showSavedModal, setShowSavedModal] = useState(false);
-  const [showAiModal, setShowAiModal] = useState(false);
 
   // Saved Trips in localStorage
   const [savedTrips, setSavedTrips] = useState<any[]>([]);
@@ -160,7 +157,6 @@ export default function Home() {
           else setActiveTab(tab);
         }}
         savedTripsCount={savedTrips.length}
-        onOpenAiAssistant={() => setShowAiModal(true)}
       />
 
       {/* Main Content Area */}
@@ -442,14 +438,6 @@ export default function Home() {
           </button>
           <button
             type="button"
-            onClick={() => setShowAiModal(true)}
-            className="flex flex-col items-center gap-1 text-[10px] font-semibold text-purple-700 dark:text-purple-400"
-          >
-            <Sparkles className="w-4 h-4" />
-            <span>AI Helper</span>
-          </button>
-          <button
-            type="button"
             onClick={() => setShowFareModal(true)}
             className="flex flex-col items-center gap-1 text-[10px] font-semibold text-neutral-500 dark:text-zinc-400 hover:text-black dark:hover:text-white"
           >
@@ -493,12 +481,6 @@ export default function Home() {
         savedTrips={savedTrips}
         onRemoveTrip={handleRemoveTrip}
         onLoadTrip={(fromId, toId) => handleSearch(fromId, toId, { isSunday: false, time: '10:00' })}
-      />
-
-      <AiAssistantModal
-        isOpen={showAiModal}
-        onClose={() => setShowAiModal(false)}
-        onApplyRoute={(fromId, toId) => handleSearch(fromId, toId, { isSunday: false, time: '10:00' })}
       />
     </div>
   );
